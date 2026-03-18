@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debt Freedom Tools</title>
+    <link rel="icon" href="images/moneyBag.png" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-auth-compat.js"></script>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Debt Freedom</a>
+
+    <!-- Hamburger / toggler button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav links + auth buttons (inside collapse) -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="debt-payoff.html">Debt Payoff</a></li>
+        <li class="nav-item"><a class="nav-link" href="joint-debt.html">Couples Split</a></li>
+
+        <!-- Auth buttons inside collapse -->
+        <li class="nav-item ms-lg-2">
+          <button class="btn btn-outline-light w-100" data-bs-toggle="modal" data-bs-target="#loginModal" id="login-btn">Login</button>
+        </li>
+        <li class="nav-item ms-lg-2">
+          <button class="btn btn-outline-light w-100" data-bs-toggle="modal" data-bs-target="#signupModal" id="signup-btn">Sign Up</button>
+        </li>
+        <li class="nav-item ms-lg-2">
+          <button class="btn btn-outline-light w-100 d-none" id="logout-btn">Logout</button>
+        </li>
+        <li class="nav-item ms-lg-2">
+          <span id="user-email" class="text-white d-none"></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-3">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="email" id="login-email" class="form-control mb-2" placeholder="Email">
+                    <input type="password" id="login-password" class="form-control mb-2" placeholder="Password">
+                    <button class="btn btn-success w-100" id="login-submit">Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal fade" id="signupModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-3">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sign Up</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="email" id="signup-email" class="form-control mb-2" placeholder="Email">
+                    <input type="password" id="signup-password" class="form-control mb-2" placeholder="Password">
+                    <button class="btn btn-primary w-100" id="signup-submit">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1>Take Control of Your Debt</h1>
+        <p>Simple, professional tools to pay off debt faster and manage bills fairly.</p>
+    </section>
+
+    <!-- Features -->
+    <div class="container my-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card feature-card p-4 h-100 text-center">
+                    <h2>💳 Debt Payoff Calculator</h2>
+                    <p>Use Snowball, Avalanche, or Income-Focused strategies to see how fast you can become debt-free.
+                    </p>
+                    <a href="debt-payoff.html" class="btn btn-primary-custom mt-3">Start Calculating</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card feature-card p-4 h-100 text-center">
+                    <h2>👫 Couples Bill Splitter</h2>
+                    <p>Enter both incomes and a bill total, and we’ll calculate each person’s fair share.</p>
+                    <a href="joint-debt.html" class="btn btn-primary-custom mt-3">Try Couples Calculator</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card feature-card p-4 h-100 text-center">
+                    <h2>📈 Track Your Progress</h2>
+                    <p>Save your data and watch your debt-free journey unfold over time.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Debt Freedom Tools</p>
+        <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="login.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
