@@ -1,4 +1,4 @@
-body {
+﻿body {
   font-family: 'Arial', sans-serif;
   background: #f7f9fc;
   color: #333;
@@ -88,6 +88,21 @@ footer a:hover {
   color: #FFD700;
 }
 
+.hero-ownership {
+  font-size: 0.95rem;
+  color: #1b4332;
+  margin-top: 12px;
+}
+
+.footer-ownership {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-links {
+  margin-bottom: 0;
+}
+
 /* =====================
    MODALS
    ===================== */
@@ -128,3 +143,4 @@ footer a:hover {
   cursor: pointer;
   color: #333;
 }
+
